@@ -117,8 +117,20 @@ to-report ratio-share [n]
   ifelse total-offspring > 0 [report n / total-offspring] [report "N/A"]
 end
 
-to-report observed-phenotype-ratio
-  report (word dark-red-count " : " dark-non-red-count " : " light-red-count " : " light-non-red-count)
+to-report dark-red-ratio
+  report class-ratio dark-red-count
+end
+
+to-report dark-non-red-ratio
+  report class-ratio dark-non-red-count
+end
+
+to-report light-red-ratio
+  report class-ratio light-red-count
+end
+
+to-report class-ratio [n]
+  ifelse light-non-red-count > 0 [report n / light-non-red-count] [report 0]
 end
 
 to-report safe-share [n]
@@ -308,7 +320,7 @@ TEXTBOX
 180
 750
 210
-PHENOTYPE RATIO (DARK RED : DARK NON-RED : LIGHT RED : LIGHT NON-RED)
+CLASS RATIOS RELATIVE TO LIGHT NON-RED (1)
 11
 0.0
 1
@@ -318,9 +330,42 @@ MONITOR
 215
 750
 250
-Observed ratio
-observed-phenotype-ratio
+Dark red : light non-red
+dark-red-ratio
 17
+2
+11
+
+MONITOR
+585
+255
+750
+290
+Dark non-red : light non-red
+dark-non-red-ratio
+17
+2
+11
+
+MONITOR
+585
+295
+750
+330
+Light red : light non-red
+light-red-ratio
+17
+2
+11
+
+MONITOR
+585
+335
+750
+370
+Light non-red : light non-red
 1
-20
+17
+2
+11
 @#$#@#$#@
