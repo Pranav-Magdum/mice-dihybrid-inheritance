@@ -98,23 +98,19 @@ to-report total-offspring
 end
 
 to-report dark-red-share
-  report ratio-share dark-red-count
+  ifelse total-offspring > 0 [report dark-red-count / total-offspring] [report 0]
 end
 
 to-report dark-non-red-share
-  report ratio-share dark-non-red-count
+  ifelse total-offspring > 0 [report dark-non-red-count / total-offspring] [report 0]
 end
 
 to-report light-red-share
-  report ratio-share light-red-count
+  ifelse total-offspring > 0 [report light-red-count / total-offspring] [report 0]
 end
 
 to-report light-non-red-share
-  report ratio-share light-non-red-count
-end
-
-to-report ratio-share [n]
-  ifelse total-offspring > 0 [report n / total-offspring] [report "N/A"]
+  ifelse total-offspring > 0 [report light-non-red-count / total-offspring] [report 0]
 end
 
 to-report safe-share [n]
@@ -299,12 +295,188 @@ PENS
 "dark non-red" 1.0 0 -7500403 true "" ""
 "light red" 1.0 0 -1184463 true "" ""
 "light non-red" 1.0 0 -16777216 true "" ""
+
+GRAPHICS-WINDOW
+195
+10
+568
+384
+-1
+-1
+11.061
+1
+10
+1
+1
+1
+0
+0
+0
+1
+-16
+16
+-16
+16
+0
+0
+1
+ticks
+30.0
+
+BUTTON
+15
+10
+175
+44
+setup
+setup
+NIL
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
+
+CHOOSER
+15
+55
+175
+100
+genotype-of-male-parent
+genotype-of-male-parent
+"Random" "AARR" "AARr" "AArr" "AaRR" "AaRr" "Aarr" "aaRR" "aaRr" "aarr"
+0
+
+CHOOSER
+15
+105
+175
+150
+genotype-of-female-parent
+genotype-of-female-parent
+"Random" "AARR" "AARr" "AArr" "AaRR" "AaRr" "Aarr" "aaRR" "aaRr" "aarr"
+0
+
+SLIDER
+15
+160
+175
+193
+number-of-offspring
+number-of-offspring
+0
+10
+8.0
+1
+1
+NIL
+HORIZONTAL
+
+SLIDER
+15
+200
+175
+233
+number-of-trials
+number-of-trials
+1
+1000
+100.0
+10
+1
+NIL
+HORIZONTAL
+
+BUTTON
+15
+240
+175
+274
+run-an-experiment
+run-an-experiment
+NIL
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
+
+MONITOR
+585
+10
+750
+45
+NIL
+dark-red-count
+17
+1
+11
+
+MONITOR
+585
+50
+750
+85
+NIL
+dark-non-red-count
+17
+1
+11
+
+MONITOR
+585
+90
+750
+125
+NIL
+light-red-count
+17
+1
+11
+
+MONITOR
+585
+130
+750
+165
+NIL
+light-non-red-count
+17
+1
+11
+
+PLOT
+195
+400
+750
+760
+Cumulative phenotype proportions
+Completed trial
+Cumulative proportion
+0.0
+100.0
+0.0
+1.0
+true
+false
+"" ""
+PENS
+"dark red" 1.0 0 -2674135 true "" ""
+"dark non-red" 1.0 0 -7500403 true "" ""
+"light red" 1.0 0 -1184463 true "" ""
+"light non-red" 1.0 0 -16777216 true "" ""
 TEXTBOX
 585
 180
 750
 210
-OBSERVED PROPORTIONS
+PHENOTYPE PROPORTIONS (EACH CLASS IS ITS SHARE OF ALL OFFSPRING)
 11
 0.0
 1
