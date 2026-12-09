@@ -87198,6 +87198,30 @@ to run-an-experiment
   set experiment-done? true
 end
 
+to-report total-offspring
+  report dark-red-count + dark-non-red-count + light-red-count + light-non-red-count
+end
+
+to-report dark-red-share
+  report ratio-share dark-red-count
+end
+
+to-report dark-non-red-share
+  report ratio-share dark-non-red-count
+end
+
+to-report light-red-share
+  report ratio-share light-red-count
+end
+
+to-report light-non-red-share
+  report ratio-share light-non-red-count
+end
+
+to-report ratio-share [n]
+  ifelse total-offspring > 0 [report n / total-offspring] [report "N/A"]
+end
+
 to-report safe-share [n]
   ifelse (dark-red-count + dark-non-red-count + light-red-count + light-non-red-count) > 0
     [report n / (dark-red-count + dark-non-red-count + light-red-count + light-non-red-count)]
@@ -87380,6 +87404,59 @@ PENS
 "dark non-red" 1.0 0 -7500403 true "" ""
 "light red" 1.0 0 -1184463 true "" ""
 "light non-red" 1.0 0 -16777216 true "" ""
+TEXTBOX
+585
+180
+750
+210
+OBSERVED PROPORTIONS
+11
+0.0
+1
+
+MONITOR
+585
+215
+750
+250
+Dark red
+dark-red-share
+2
+1
+11
+
+MONITOR
+585
+255
+750
+290
+Dark non-red
+dark-non-red-share
+2
+1
+11
+
+MONITOR
+585
+295
+750
+330
+Light red
+light-red-share
+2
+1
+11
+
+MONITOR
+585
+335
+750
+370
+Light non-red
+light-non-red-share
+2
+1
+11
 @#$#@#$#@
 ## WHAT IS IT?
 
