@@ -87222,6 +87222,10 @@ to-report ratio-share [n]
   ifelse total-offspring > 0 [report n / total-offspring] [report "N/A"]
 end
 
+to-report observed-phenotype-ratio
+  report (word dark-red-count " : " dark-non-red-count " : " light-red-count " : " light-non-red-count)
+end
+
 to-report safe-share [n]
   ifelse (dark-red-count + dark-non-red-count + light-red-count + light-non-red-count) > 0
     [report n / (dark-red-count + dark-non-red-count + light-red-count + light-non-red-count)]
@@ -87409,7 +87413,7 @@ TEXTBOX
 180
 750
 210
-OBSERVED PROPORTIONS
+PHENOTYPE RATIO (DARK RED : DARK NON-RED : LIGHT RED : LIGHT NON-RED)
 11
 0.0
 1
@@ -87419,44 +87423,11 @@ MONITOR
 215
 750
 250
-Dark red
-dark-red-share
-2
+Observed ratio
+observed-phenotype-ratio
+17
 1
-11
-
-MONITOR
-585
-255
-750
-290
-Dark non-red
-dark-non-red-share
-2
-1
-11
-
-MONITOR
-585
-295
-750
-330
-Light red
-light-red-share
-2
-1
-11
-
-MONITOR
-585
-335
-750
-370
-Light non-red
-light-non-red-share
-2
-1
-11
+20
 @#$#@#$#@
 ## WHAT IS IT?
 
