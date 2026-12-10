@@ -17,6 +17,7 @@ to setup
   ask mice [display-traits]
   ask patch -7 13 [set plabel [genotype-label] of parent1]
   ask patch 7 13 [set plabel [genotype-label] of parent2]
+  update-ratio-display
   reset-ticks
 end
 
@@ -75,7 +76,15 @@ to make-F1-generation
         [ifelse member? "R" eye-genotype [set light-red-count light-red-count + 1][set light-non-red-count light-non-red-count + 1]]
     ]
   ]
+  update-ratio-display
   tick
+end
+
+to update-ratio-display
+  ask patch 0 -15 [
+    set plabel (word "D/R : D/nR : L/R : L/nR = "
+      dark-red-count " : " dark-non-red-count " : " light-red-count " : " light-non-red-count)
+  ]
 end
 
 to run-an-experiment

@@ -5,3 +5,5 @@ This standalone NetLogo model explores two independently assorting traits: coat 
 Choose each parent's combined genotype (for example, `AaRr`) or Random, then set offspring and trial counts. The four monitors show phenotype counts; the plot shows cumulative phenotype proportions after every trial. For `AaRr × AaRr`, large samples should approach 9:3:3:1.
 
 The genes assort independently; linkage and other inheritance patterns are not modeled.
+
+The live ratio is shown at the bottom of the model view in this order: dark/red : dark/non-red : light/red : light/non-red.
