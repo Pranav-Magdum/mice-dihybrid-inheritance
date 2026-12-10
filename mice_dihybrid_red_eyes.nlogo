@@ -81,7 +81,7 @@ to make-F1-generation
 end
 
 to update-ratio-display
-  ask patch 0 -15 [
+  ask patch 0 -13 [
     set plabel (word "D/R : D/nR : L/R : L/nR = "
       dark-red-count " : " dark-non-red-count " : " light-red-count " : " light-non-red-count)
   ]
