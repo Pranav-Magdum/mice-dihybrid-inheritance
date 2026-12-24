@@ -25,7 +25,7 @@ to make-parent1
   create-mice 1 [
     set shape "mouse" set size 5 set label "male" setxy -7 10
     set parent1 self
-    set-parent-genotypes
+    set-parent-genotypes male-coat-color male-eye-color
   ]
 end
 
@@ -33,13 +33,17 @@ to make-parent2
   create-mice 1 [
     set shape "mouse" set size 5 set label "female" setxy 7 10
     set parent2 self
-    set-parent-genotypes
+    set-parent-genotypes female-coat-color female-eye-color
   ]
 end
 
-to set-parent-genotypes
-  set coat-genotype one-of ["AA" "Aa" "aa"]
-  set eye-genotype one-of ["RR" "Rr" "rr"]
+to set-parent-genotypes [coat-phenotype eye-phenotype]
+  ifelse coat-phenotype = "dark"
+    [set coat-genotype one-of ["AA" "Aa"]]
+    [set coat-genotype "aa"]
+  ifelse eye-phenotype = "red"
+    [set eye-genotype one-of ["RR" "Rr"]]
+    [set eye-genotype "rr"]
 end
 
 to-report genotype-label
@@ -151,11 +155,51 @@ NIL
 NIL
 1
 
+CHOOSER
+15
+70
+175
+115
+male-coat-color
+male-coat-color
+"dark" "light"
+0
+
+CHOOSER
+15
+120
+175
+165
+male-eye-color
+male-eye-color
+"red" "non-red"
+0
+
+CHOOSER
+15
+190
+175
+235
+female-coat-color
+female-coat-color
+"dark" "light"
+0
+
+CHOOSER
+15
+240
+175
+285
+female-eye-color
+female-eye-color
+"red" "non-red"
+0
+
 SLIDER
 15
-55
+300
 175
-88
+333
 number-of-offspring
 number-of-offspring
 0
@@ -168,9 +212,9 @@ HORIZONTAL
 
 SLIDER
 15
-100
+345
 175
-133
+378
 number-of-trials
 number-of-trials
 1
@@ -183,9 +227,9 @@ HORIZONTAL
 
 BUTTON
 15
-145
+390
 175
-179
+424
 run-an-experiment
 run-an-experiment
 NIL
