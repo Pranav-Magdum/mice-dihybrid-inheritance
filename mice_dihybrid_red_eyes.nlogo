@@ -25,7 +25,7 @@ to make-parent1
   create-mice 1 [
     set shape "mouse" set size 5 set label "male" setxy -7 10
     set parent1 self
-    set-parent-genotypes male-coat-color male-eye-color
+    set-parent-genotypes colour-of-male-parent eye-colour-of-male-parent
   ]
 end
 
@@ -33,7 +33,7 @@ to make-parent2
   create-mice 1 [
     set shape "mouse" set size 5 set label "female" setxy 7 10
     set parent2 self
-    set-parent-genotypes female-coat-color female-eye-color
+    set-parent-genotypes colour-of-female-parent eye-colour-of-female-parent
   ]
 end
 
@@ -160,8 +160,8 @@ CHOOSER
 70
 175
 115
-male-coat-color
-male-coat-color
+Colour of male parent
+colour-of-male-parent
 "dark" "light"
 0
 
@@ -170,8 +170,8 @@ CHOOSER
 120
 175
 165
-male-eye-color
-male-eye-color
+Eye colour of male parent
+eye-colour-of-male-parent
 "red" "non-red"
 0
 
@@ -180,8 +180,8 @@ CHOOSER
 190
 175
 235
-female-coat-color
-female-coat-color
+Colour of female parent
+colour-of-female-parent
 "dark" "light"
 0
 
@@ -190,8 +190,8 @@ CHOOSER
 240
 175
 285
-female-eye-color
-female-eye-color
+Eye colour of female parent
+eye-colour-of-female-parent
 "red" "non-red"
 0
 
