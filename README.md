@@ -7,3 +7,5 @@ Choose **Colour of male parent** (`dark` or `light`) and **Eye colour of male pa
 The genes assort independently; linkage and other inheritance patterns are not modeled.
 
 The live ratio is shown at the bottom of the model view in this order: dark/red : dark/non-red : light/red : light/non-red.
+
+During **Run an Experiment**, the progress display shows the current trial, a progress bar, and elapsed time. It changes to the total time when the run completes.

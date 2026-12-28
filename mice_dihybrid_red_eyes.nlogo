@@ -1,6 +1,6 @@
 breed [mice mouse]
 mice-own [coat-genotype eye-genotype generation]
-globals [parent1 parent2 trial-number experiment-done?
+globals [parent1 parent2 trial-number experiment-done? experiment-status
   dark-red-count dark-non-red-count light-red-count light-non-red-count]
 
 to setup
@@ -8,6 +8,7 @@ to setup
   clear-all-plots
   set trial-number 0
   set experiment-done? false
+  set experiment-status "Ready"
   set dark-red-count 0
   set dark-non-red-count 0
   set light-red-count 0
@@ -91,6 +92,9 @@ end
 to run-an-experiment
   if not (is-turtle? parent1 and is-turtle? parent2) [user-message "Press setup first." stop]
   if experiment-done? [user-message "Experiment complete. Press setup to start again." stop]
+  set experiment-status "Running"
+  set trial-number 0
+  reset-timer
   repeat number-of-trials [
     set trial-number trial-number + 1
     make-F1-generation
@@ -99,9 +103,27 @@ to run-an-experiment
     set-current-plot-pen "dark non-red" plotxy trial-number safe-share dark-non-red-count
     set-current-plot-pen "light red" plotxy trial-number safe-share light-red-count
     set-current-plot-pen "light non-red" plotxy trial-number safe-share light-non-red-count
-    if trial-number < number-of-trials [wait 0.1 ask mice with [generation = "F1"] [die]]
+    if trial-number < number-of-trials [
+      wait 0.1
+      ask mice with [generation = "F1"] [die]
+    ]
+    if trial-number = number-of-trials [wait 0.1]
   ]
+  set experiment-status "Complete"
   set experiment-done? true
+end
+
+to-report experiment-progress
+  if experiment-status = "Ready" [report "Ready"]
+  ifelse number-of-trials > 0 [
+    let filled-count min (list 10 (round (10 * trial-number / number-of-trials)))
+    let progress-bar (word (substring "##########" 0 filled-count)
+      (substring "----------" 0 (10 - filled-count)))
+    report (word experiment-status " " trial-number "/" number-of-trials
+      " [" progress-bar "] " (precision timer 1) "s")
+  ] [
+    report (word experiment-status " " trial-number " trials | " (precision timer 1) "s")
+  ]
 end
 
 to-report safe-share [n]
@@ -306,7 +328,21 @@ PENS
 "dark non-red" 1.0 0 -7500403 true "" ""
 "light red" 1.0 0 -1184463 true "" ""
 "light non-red" 1.0 0 -16777216 true "" ""
+
+MONITOR
+585
+190
+900
+240
+Experiment progress
+experiment-progress
+0
+1
+11
 @#$#@#$#@
+
+
+
 @#$#@#$#@
 default
 true
