@@ -87198,10 +87198,12 @@ end
 to run-an-experiment
   if not (is-turtle? parent1 and is-turtle? parent2) [user-message "Press setup first." stop]
   if experiment-done? [user-message "Experiment complete. Press setup to start again." stop]
-  set experiment-status "Running"
-  set trial-number 0
-  reset-timer
-  repeat number-of-trials [
+  if experiment-status != "Running" [
+    set trial-number 0
+    set experiment-status "Running"
+    reset-timer
+  ]
+  if trial-number < number-of-trials [
     set trial-number trial-number + 1
     make-F1-generation
     set-current-plot "Cumulative phenotype proportions"
@@ -87210,13 +87212,14 @@ to run-an-experiment
     set-current-plot-pen "light red" plotxy trial-number safe-share light-red-count
     set-current-plot-pen "light non-red" plotxy trial-number safe-share light-non-red-count
     if trial-number < number-of-trials [
-      wait 0.1
       ask mice with [generation = "F1"] [die]
     ]
-    if trial-number = number-of-trials [wait 0.1]
   ]
-  set experiment-status "Complete"
-  set experiment-done? true
+  if trial-number >= number-of-trials [
+    set experiment-status "Complete"
+    set experiment-done? true
+    stop
+  ]
 end
 
 to-report experiment-progress
@@ -87360,7 +87363,7 @@ BUTTON
 424
 run-an-experiment
 run-an-experiment
-NIL
+T
 1
 T
 OBSERVER
