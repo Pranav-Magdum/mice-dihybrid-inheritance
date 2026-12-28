@@ -95,7 +95,6 @@ to run-an-experiment
   if experiment-status != "Running" [
     set trial-number 0
     set experiment-status "Running"
-    reset-timer
   ]
   if trial-number < number-of-trials [
     set trial-number trial-number + 1
@@ -123,9 +122,9 @@ to-report experiment-progress
     let progress-bar (word (substring "##########" 0 filled-count)
       (substring "----------" 0 (10 - filled-count)))
     report (word experiment-status " " trial-number "/" number-of-trials
-      " [" progress-bar "] " (precision timer 1) "s")
+      " [" progress-bar "]")
   ] [
-    report (word experiment-status " " trial-number " trials | " (precision timer 1) "s")
+    report (word experiment-status " " trial-number " trials")
   ]
 end
 
